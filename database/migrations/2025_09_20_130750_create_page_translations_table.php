@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('page_translations', function (Blueprint $table) {
+            $table->id();
+
+            $table
+                ->foreignId('page_id')
+                ->constrained('pages')
+                ->cascadeOnUpdate()
+                ->cascadeOnDelete();
+
+            $table->string('locale');
+            $table->string('title');
+            $table->string('slug')->unique();
+            $table->text('content')->nullable();
+            $table->timestamps();
+
+            $table->unique(['page_id', 'locale']);
+            $table->index(['page_id']);
+            $table->index(['locale']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('page_translations');
+    }
+};
